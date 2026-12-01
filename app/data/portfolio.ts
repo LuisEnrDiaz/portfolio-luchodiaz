@@ -164,7 +164,7 @@ export const projects: Project[] = [
     year: "Proyecto personal",
     description:
       "Próximas llegadas de los autobuses de EMT Madrid a cualquier parada, en tiempo real, con mapa, paradas favoritas y avisos. Un proxy propio hace el login contra la API de EMT para que las credenciales nunca lleguen al navegador.",
-    stack: ["React", "TypeScript", "Vite", "Leaflet", "Capacitor"],
+    stack: ["React", "TypeScript", "Vite", "MapLibre", "Capacitor"],
     demoHref: "https://madridalpaso.luchodiaz.dev",
     demoLabel: "Abrir la app",
     visual: "route",
