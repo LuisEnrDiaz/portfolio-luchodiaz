@@ -1,5 +1,18 @@
 <script setup lang="ts">
 import { projects } from '~/data/portfolio'
+
+// Señal para contar la descarga en el backend de Madrid al Paso. Es una petición sin cuerpo ni cookies, que no
+// manda nada del visitante; si falla, la descarga sigue funcionando porque el enlace apunta al archivo.
+const DOWNLOAD_PING = 'https://apimadridalpaso.luchodiaz.dev/download/ping'
+function countDownload() {
+  try {
+    if (!navigator.sendBeacon?.(DOWNLOAD_PING)) {
+      void fetch(DOWNLOAD_PING, { method: 'POST', mode: 'no-cors', keepalive: true, credentials: 'omit' })
+    }
+  } catch {
+    /* sin red o bloqueado: no afecta a la descarga */
+  }
+}
 </script>
 
 <template>
@@ -38,6 +51,7 @@ import { projects } from '~/data/portfolio'
                 :href="project.downloadHref"
                 class="btn"
                 download
+                @click="countDownload()"
               >{{ project.downloadLabel ?? 'Descargar' }}</a>
             </div>
           </div>
